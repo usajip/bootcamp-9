@@ -1,10 +1,12 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ContohController;
+use App\Http\Controllers\HomeController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [HomeController::class, 'index']);
+
+Route::get('contoh', [ContohController::class, 'index']);
 
 Route::get('/products', function () {
     echo 'Products page';
@@ -42,3 +44,17 @@ Route::middleware('throttle:5,1')->group(function () {
         echo 'Products page';
     });
 });
+
+
+// Daftar Halaman
+// - Home/Beranda
+// - Deskripsi Product
+// - Order List
+
+// Admin:
+// - Dashboard
+// - CRUD Product
+// - CRUD Product Category
+// - Transaction Management
+
+// Login & Registrasi
