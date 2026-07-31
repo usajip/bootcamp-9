@@ -12,6 +12,8 @@ Route::get('/products', function () {
     echo 'Products page';
 });
 
+Route::post('/final-skor', [HomeController::class, 'finalSkor'])->name('final-skor');
+
 Route::get('cart', function () {
     echo 'Cart page';
 });
