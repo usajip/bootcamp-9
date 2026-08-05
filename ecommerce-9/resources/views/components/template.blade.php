@@ -8,7 +8,7 @@
   </head>
   <body>
     @include('template.header')
-    <main style="height: 100vh">
+    <main style="min-height: 100vh">
     {{ $slot }}
     </main>
     @include('template.footer')

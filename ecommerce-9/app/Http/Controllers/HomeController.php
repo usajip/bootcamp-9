@@ -2,35 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Product;
+use App\Models\ProductCategory;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
     public function index()
     {
-        // $records = []; // Example array of records
-        $products = [
-            [
-                'title' => 'Product 1',
-                'description' => 'Description for Product 1',
-                'image' => 'https://via.placeholder.com/150',
-                'link' => '#'
-            ],
-            [
-                'title' => 'Product 2',
-                'description' => 'Description for Product 2',
-                'image' => 'https://via.placeholder.com/150',
-                'link' => '#'
-            ],
-            // Add more products as needed
-        ];
+        $products = Product::paginate(8); // Fetch products with pagination (10 per page)
         return view('home',
             compact('products')
         );
-
-        // return view('home', [
-        //     'products' => $products
-        // ]);
     }
 
     public function finalSkor(Request $request)

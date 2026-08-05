@@ -3,14 +3,13 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ContohController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProductController;
 
 Route::get('/', [HomeController::class, 'index']);
 
 Route::get('contoh', [ContohController::class, 'index']);
 
-Route::get('/products', function () {
-    echo 'Products page';
-});
+Route::get('/products/{slug}', [ProductController::class, 'show'])->name('products.show');
 
 Route::post('/final-skor', [HomeController::class, 'finalSkor'])->name('final-skor');
 
