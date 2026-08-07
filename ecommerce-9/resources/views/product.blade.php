@@ -15,15 +15,15 @@
                     <h1>Product Page</h1>
                 </div>
                 {{-- Product Table --}}
-                <div class="mt-8 bg-white dark:bg-gray-800 overflow-hidden shadow sm:rounded-lg">
+                <div class="mt-8 bg-white overflow-hidden shadow sm:rounded-lg">
                     <div class="grid grid-cols-1 md:grid-cols-2">
                         <div class="p-6">
                             <div class="flex items-center">
                                 <svg class="w-8 h-8 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v4a1 1 0 001 1h3m10-5h3a1 1 0 011 1v4m-4 4h.01M9 17h.01M15 17h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                                <div class="ml-4 text-lg leading-7 font-semibold"><a href="{{ route('products.index') }}" class="underline text-gray-900 dark:text-white">Products</a></div>
+                                <div class="ml-4 text-lg leading-7 font-semibold"><a href="{{ route('products.index') }}" class="underline text-gray-900">Products</a></div>
                             </div>
                             <div class="ml-12">
-                                <div class="mt-2 text-gray-600 dark:text-gray-400 text-sm">
+                                <div class="mt-2 text-gray-600 text-sm">
                                     List of products available in the store.
                                 </div>
                             </div>

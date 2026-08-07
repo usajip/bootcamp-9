@@ -14,7 +14,8 @@ use App\Models\CartItem;
 
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
-class User extends Authenticatable
+class User extends Authenticatable 
+// implements MustVerifyEmail 
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
