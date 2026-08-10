@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ContohController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProductCategoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 
@@ -46,9 +47,16 @@ Route::middleware('throttle:5,1')->group(function () {
     });
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::prefix('dashboard')->middleware('auth')->group(function () {
+    Route::get('/', function () {
+        return view('dashboards.index');
+    })->middleware(['auth', 'verified'])->name('dashboard');
+
+    Route::resource('products', ProductController::class)->middleware(['auth', 'verified']);
+    Route::resource('product-categories', ProductCategoryController::class)
+    // ->except(['show', 'create'])
+    ->middleware(['auth', 'verified']);
+});
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

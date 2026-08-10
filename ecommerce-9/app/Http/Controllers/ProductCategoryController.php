@@ -12,7 +12,9 @@ class ProductCategoryController extends Controller
      */
     public function index()
     {
-        //
+        $categories = ProductCategory::withCount('products')
+                        ->get();
+        return view('dashboards.product-categories.index', compact('categories'));
     }
 
     /**
