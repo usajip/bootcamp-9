@@ -93,14 +93,41 @@
                                     </td>
                                     <td class="border px-4 py-2">{{ $product->stock }}</td>
                                     <td class="border px-4 py-2 flex flex-wrap gap-2 items-center">
+                                        {{-- Edit Button --}}
                                         <a href="{{ route('products.edit', $product->id) }}" class="bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-700">Edit</a>
-                                        <form action="{{ route('products.destroy', $product->id) }}" method="POST" class="inline">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="bg-red-500 text-white px-2 py-1 rounded hover:bg-red-700">Delete</button>
-                                        </form>
+                                        {{-- Delete button --}}
+                                       <button type="button" 
+                                        x-data=""
+                                        x-on:click.prevent="$dispatch('open-modal', 'delete_product{{ $product->id }}')"
+                                        class="bg-red-500 text-white px-2 py-1 rounded hover:bg-red-700 cursor-pointer">Delete</button>
                                     </td>
                                 </tr>
+                            @push('scripts')
+                            {{-- Delete Product Modal --}}
+                            <x-modal name="delete_product{{ $product->id }}" max-width="lg" focusable>
+                                    <form method="post" action="{{ route('products.destroy', $product->id) }}" class="p-6">
+                                        @csrf
+                                        @method('DELETE')
+                                        <h2 class="text-lg font-medium text-gray-900">
+                                            {{ __('Delete ' . $product->name . ' Product') }}
+                                        </h2>
+
+                                        <p class="mt-1 text-sm text-gray-600">
+                                            {{ __('Are you sure you want to delete this product? This action cannot be undone.') }}
+                                        </p>
+
+                                        <div class="mt-6 flex justify-end">
+                                            <x-secondary-button x-on:click="$dispatch('close')">
+                                                {{ __('Cancel') }}
+                                            </x-secondary-button>
+
+                                            <x-danger-button class="ms-3">
+                                                {{ __('Delete Product') }}
+                                            </x-danger-button>
+                                        </div>
+                                    </form>
+                                </x-modal>
+                                @endpush
                             @endforeach
                         </tbody>
                     </table>
@@ -111,54 +138,5 @@
                 </div>
             </div>
         </div>
-    </div>
-<!-- Container Utama Kartu -->
-    <div class="max-w-sm w-full bg-white rounded-3xl shadow-lg p-6 border border-gray-100">
-        
-        <!-- Bagian Gambar -->
-        <div class="aspect-w-16 aspect-h-9 w-full bg-gray-100 rounded-2xl overflow-hidden mb-6 flex items-center justify-center">
-            <!-- Ganti src="https://..." dengan jalur gambar Anda sendiri -->
-            <img 
-                src="{{ asset('images/products/example.jpg') }}" 
-                alt="Workspace placeholder" 
-                class="object-cover w-full h-full"
-            />
-        </div>
-
-        <!-- Bagian Judul -->
-        <h2 class="text-2xl font-normal text-gray-900 mb-6">Name of the task</h2>
-
-        <!-- Garis Kemajuan Hijau -->
-        <div class="w-1/3 h-2 bg-green-500 rounded-full mb-8"></div>
-
-        <!-- Bagian Meta/Statistik -->
-        <div class="flex items-center space-x-6 text-gray-500">
-            
-            <!-- Komentar -->
-            <div class="flex items-center space-x-2">
-                <span class="text-xl font-medium">07</span>
-                <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
-                </svg>
-            </div>
-
-            <!-- Lampiran (Penjepit Kertas) -->
-            <div class="flex items-center space-x-2">
-                <span class="text-xl font-medium">02</span>
-                <svg class="w-6 h-6 text-gray-400 -rotate-45" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"></path>
-                </svg>
-            </div>
-
-            <!-- Status Selesai (Cek) -->
-            <div class="flex items-center space-x-2">
-                <span class="text-xl font-medium">1/3</span>
-                <svg class="w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-            </div>
-
-        </div>
-
     </div>
 </x-app-layout>
