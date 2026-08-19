@@ -12,7 +12,7 @@ use Illuminate\Notifications\Notifiable;
 use App\Models\Order;
 use App\Models\CartItem;
 
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['name', 'email', 'password', 'role'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable 
 // implements MustVerifyEmail 
