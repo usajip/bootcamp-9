@@ -9,7 +9,7 @@
                 <p>{{ $product->description }}</p>
                 <p>Price: Rp{{ number_format($product->price, 0, ',', '.') }}</p>
                 <p>Category: {{ $product->productCategory->name }}</p>
-                <a href="#" class="btn btn-primary">Add to Cart</a>
+                <a href="#" class="btn {{ $in_stock ? 'btn-primary' : 'btn-secondary' }}">{{ $in_stock ? 'Add to Cart' : 'Out of Stock' }}</a>
             </div>
             <div class="col-12 mt-4">
                 <h3>Product recommendations</h3>

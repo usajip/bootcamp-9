@@ -10,7 +10,8 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $products = Product::paginate(8); // Fetch products with pagination (10 per page)
+        $products = Product::where('stock', '>', 0)
+                        ->paginate(8); // Fetch products with pagination (8 per page)
         return view('home',
             compact('products')
         );

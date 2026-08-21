@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ContohController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProductCategoryController;
@@ -14,6 +14,7 @@ Route::get('/products/{slug}', [ProductController::class, 'show'])->name('produc
 
 Route::prefix('dashboard')->middleware(['auth', 'admin'])->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+    Route::resource('orders', OrderController::class);
     Route::resource('products', ProductController::class);
     Route::resource('product-categories', ProductCategoryController::class);
 });

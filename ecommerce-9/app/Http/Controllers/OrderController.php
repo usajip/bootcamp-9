@@ -12,7 +12,11 @@ class OrderController extends Controller
      */
     public function index()
     {
-        //
+        $orders = Order::with('user', 'orderItems.product')
+                    ->withCount('orderItems')
+                    ->orderBy('created_at', 'desc')
+                    ->paginate(10);
+        return view('dashboards.orders.index', compact('orders'));
     }
 
     /**

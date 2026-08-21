@@ -103,9 +103,11 @@ class ProductController extends Controller
         $productRecommendations = Product::where('product_category_id', $product->product_category_id)
                                 ->where('id', '!=', $product->id)
                                 ->inRandomOrder()
+                                ->where('stock', '>', 0)
                                 ->take(4)
                                 ->get();
-        return view('products.show', compact('product', 'productRecommendations'));
+        $in_stock = $product->stock > 0;
+        return view('products.show', compact('product', 'productRecommendations', 'in_stock'));
     }
 
     /**

@@ -12,7 +12,13 @@ class ProductCategoryController extends Controller
      */
     public function index()
     {
-        $categories = ProductCategory::withCount('products')
+        $categories = ProductCategory::withCount(['products'])
+                        // ->with([
+                        //     'products' => function($query) {
+                        //         $query->where('stock', '>', 50);
+                        //     }
+                        // ])
+                        ->withSum('products', 'stock')
                         ->get();
         return view('dashboards.product-categories.index', compact('categories'));
     }
