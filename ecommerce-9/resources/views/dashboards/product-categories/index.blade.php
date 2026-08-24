@@ -13,6 +13,8 @@
 
     <div class="py-12">
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            {{-- Success and Errors Messages --}}
+            <x-success-errors-message />
             <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
                 <div class="p-6 text-gray-900 overflow-x-auto">
                     {{-- Display Product Categories data in table view --}}
@@ -34,7 +36,7 @@
                                     <td class="border px-4 py-2">{{ $category->name }}</td>
                                     <td class="border px-4 py-2">{{ $category->slug }}</td>
                                     <td class="border px-4 py-2">{{ $category->products_count }}</td>
-                                    <td class="border px-4 py-2">{{ $category->products_sum_stock }}</td>
+                                    <td class="border px-4 py-2">{{ $category->products_sum_stock ?? '0' }}</td>
                                     <td class="border px-4 py-2 flex flex-wrap gap-2 items-center">
                                         <a href="#!" 
                                         x-data=""
@@ -138,6 +140,10 @@
                     type="text"
                     class="mt-1 block w-full"
                     placeholder="{{ __('Category Name') }}"
+                    minlength="3"
+                    maxlength="50"
+                    value="{{ old('name') }}"
+                    required
                 />
 
                 <x-input-error :messages="$errors->get('name')" class="mt-2" />
