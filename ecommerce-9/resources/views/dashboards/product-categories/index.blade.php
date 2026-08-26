@@ -84,7 +84,7 @@
                                     </form>
                                 </x-modal>
                                 <x-modal name="delete_category{{ $category->id }}" max-width="lg" focusable>
-                                    <form method="post" action="{{ route('product-categories.destroy', $category->id) }}" class="p-6">
+                                    <form method="post" action="{{ route('product-categories.destroy', $category) }}" class="p-6">
                                         @csrf
                                         @method('DELETE')
                                         <h2 class="text-lg font-medium text-gray-900">
