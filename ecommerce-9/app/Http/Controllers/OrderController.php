@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Order;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class OrderController extends Controller
 {
@@ -13,8 +14,11 @@ class OrderController extends Controller
     public function index()
     {
         $orders = Order::with('user', 'orderItems.product')
-                    ->withCount('orderItems')
-                    ->orderBy('created_at', 'desc')
+                    ->withCount('orderItems');
+        if(Auth::user()->role === 'user') {
+            $orders->where('user_id', Auth::id());
+        }
+        $orders = $orders->orderBy('created_at', 'desc')
                     ->paginate(10);
         return view('dashboards.orders.index', compact('orders'));
     }
@@ -38,9 +42,12 @@ class OrderController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Order $order)
+    public function show($order_number)
     {
-        //
+        $order = Order::with('user', 'orderItems.product')
+                    ->where('order_number', $order_number)
+                    ->firstOrFail();
+        return view('dashboards.orders.show', compact('order'));
     }
 
     /**
@@ -56,7 +63,15 @@ class OrderController extends Controller
      */
     public function update(Request $request, Order $order)
     {
-        //
+        $request->validate([
+            'status' => 'required|in:pending,completed,canceled',
+        ]);
+
+        $order->status = $request->status;
+        $order->save();
+
+        return redirect()->route('orders.show', $order->order_number)
+                         ->with('success', 'Order status updated successfully.');
     }
 
     /**

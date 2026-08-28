@@ -28,6 +28,9 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
+        if($request->has('redirect')) {
+            return redirect($request->input('redirect'));
+        }
         return redirect()->intended(route('home', absolute: false));
     }
 

@@ -4,6 +4,9 @@
 
     <form method="POST" action="{{ route('login') }}">
         @csrf
+        @if(request()->has('redirect'))
+            <input type="hidden" name="redirect" value="{{ request()->input('redirect') }}">
+        @endif
 
         <!-- Email Address -->
         <div>

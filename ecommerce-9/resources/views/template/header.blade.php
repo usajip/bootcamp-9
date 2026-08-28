@@ -25,6 +25,12 @@
         <li class="nav-item">
           <a class="nav-link" href="{{ route('profile.edit') }}">Profile</a>
         </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ route('carts.index') }}">Cart</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ route('orders.index') }}">Orders</a>
+        </li>
         <li class="nav-item d-flex align-items-center">
           <form method="POST" class="d-flex align-items-center" action="{{ route('logout') }}" onsubmit="return confirm('Are you sure you want to logout?')">
             @csrf

@@ -111,7 +111,20 @@ class ProductController extends Controller
                                 ->take(4)
                                 ->get();
         $in_stock = $product->stock > 0;
+        $this->clickCounter($product);
         return view('products.show', compact('product', 'productRecommendations', 'in_stock'));
+    }
+
+    private function clickCounter(Product $product)
+    {
+        //add clicks count with session
+        $sessionKey = 'product_clicks_' . $product->id;
+        // Check if the product has already been clicked in this session
+        if (!session()->has($sessionKey)) {
+            $product->clicks += 1;
+            $product->save();
+            session()->put($sessionKey, true);
+        }
     }
 
     /**

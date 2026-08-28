@@ -15,6 +15,7 @@ class Product extends Model
         'image',
         'stock',
         'price',
+        'clicks',
         'product_category_id',
     ];
 
