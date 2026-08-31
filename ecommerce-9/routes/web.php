@@ -10,6 +10,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CartItemController;
 
+// Web Routes
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/products/{slug}', [ProductController::class, 'show'])->name('products.show');
