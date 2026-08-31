@@ -32,6 +32,7 @@
                                 :title="$relatedProduct->name"
                                 :description="$relatedProduct->description"
                                 :image="$relatedProduct->image"
+                                :price="$relatedProduct->price"
                                 :slug="$relatedProduct->slug"
                             />
                         </div>

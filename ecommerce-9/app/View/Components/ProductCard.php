@@ -15,6 +15,7 @@ class ProductCard extends Component
         public string $title = 'Product Title',
         public string $description = 'Product Description',
         public string $image = 'https://via.placeholder.com/150',
+        public string $price = '0',
         public string $slug = '#'
     )
     {
@@ -26,6 +27,8 @@ class ProductCard extends Component
      */
     public function render(): View|Closure|string
     {
+        // format price to IDR
+        $this->price = number_format($this->price, 0, ',', '.');
         return view('components.product-card');
     }
 }

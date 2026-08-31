@@ -39,8 +39,10 @@
         </li>
       </ul>
       @endauth
-      <form class="d-flex" role="search">
-        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search"/>
+      <form method="GET" action="{{ route('home') }}" class="d-flex" role="search">
+        <input type="hidden" name="category" value="{{ request()->input('category') }}"/>
+        <input type="hidden" name="sort" value="{{ request()->input('sort') }}"/>
+        <input class="form-control me-2" type="search" name="search" placeholder="Search" aria-label="Search" value="{{ request()->input('search') }}"/>
         <button class="btn btn-outline-success" type="submit">Search</button>
       </form>
     </div>

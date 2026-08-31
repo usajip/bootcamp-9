@@ -69,9 +69,9 @@
                 @endif
             </div>
             <div class="col-12 d-flex justify-content-between">
-                <div>
-                <a href="{{ route('home') }}" class="btn btn-primary">Continue Shopping</a>
                 @if(!$cart_empty)
+                <div>
+                    <a href="{{ route('home') }}" class="btn btn-primary">Continue Shopping</a>
                 </div>
                 <div>
                     {{-- Summary Carts Content before checkout --}}
