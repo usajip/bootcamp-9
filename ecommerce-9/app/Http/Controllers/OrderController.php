@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
+use App\Models\OrderItem;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -79,6 +80,14 @@ class OrderController extends Controller
      */
     public function destroy(Order $order)
     {
-        //
+        //if order has orderItems
+        if($order->orderItems()->count() > 0) {
+           OrderItem::where('order_id', $order->id)->delete();
+        }
+        
+        $order->delete();
+        return redirect()->route('orders.index')
+                         ->with('success', 'Order deleted successfully.');
+        
     }
 }
