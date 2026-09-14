@@ -10,8 +10,10 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CartItemController;
 
+// Home Page route
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
+// Product Detail Page route
 Route::get('/products/{slug}', [ProductController::class, 'show'])->name('products.show');
 
 Route::resource('carts', CartItemController::class)->except(['show', 'create', 'edit']);
@@ -21,7 +23,7 @@ Route::prefix('dashboard')->middleware(['auth', 'admin'])->group(function () {
     Route::resource('orders', OrderController::class)->except(['show', 'index']); // index, create, store, show, edit, update, destroy
     Route::resource('products', ProductController::class);
     Route::resource('product-categories', ProductCategoryController::class);
-});dsds
+}); // end of dashboard routes
 
 Route::middleware('auth')->group(function () {
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');

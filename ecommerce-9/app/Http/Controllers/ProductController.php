@@ -14,8 +14,10 @@ class ProductController extends Controller
      */
     public function index(Request $request)
     {
+        // Initialize the query builder for products with their categories
         $products = Product::with('productCategory');
 
+        // Apply search filter if provided
         if($request->has('search') && $request->search != '') {
             $products = $products->where('name', 'like', '%' . $request->search . '%')
                         ->orWhereHas('productCategory', function($query) use ($request) {
